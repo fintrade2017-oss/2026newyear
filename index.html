@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Año Nuevo 2026 - Multilingüe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Montserrat:wght@400;800&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --gold: #ffd700;
+            --russian-red: #d91e36;
+            --glass-bg: rgba(15, 12, 41, 0.75);
+            --glass-border: rgba(255, 215, 0, 0.3);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-image: url('https://images.unsplash.com/photo-1513326738677-b964603b136d?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: white;
+            text-align: center;
+        }
+
+        body::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.8) 100%);
+            z-index: -1;
+        }
+
+        main {
+            position: relative;
+            z-index: 10;
+            padding: 2.5rem;
+            border-radius: 30px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            width: 90%;
+            max-width: 550px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+        }
+
+        h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--gold);
+            height: 3rem;
+            transition: opacity 0.5s ease;
+        }
+
+        .year-display {
+            font-size: clamp(5rem, 18vw, 8rem);
+            font-weight: 800;
+            display: flex;
+            justify-content: center;
+            filter: url('#liquid-filter');
+            margin-bottom: 1rem;
+        }
+
+        .morph-wrapper { position: relative; width: 0.7em; height: 1em; display: inline-block; }
+        .target-digit { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; }
+        .num-5 { color: var(--russian-red); text-shadow: 0 0 20px var(--russian-red); }
+        .num-6 { color: #00d2ff; text-shadow: 0 0 20px #00d2ff; opacity: 0; }
+        .morphed .num-5 { opacity: 0; transition: 0.4s; }
+        .morphed .num-6 { opacity: 1; transition: 0.4s; }
+
+        /* --- ESTILOS ACTUALIZADOS PARA EL VIDEO --- */
+        .joy-gallery {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: all 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            width: 100%; /* Asegurar que ocupe el ancho */
+        }
+
+        /* Aumentamos la altura para que quepa el video */
+        .joy-gallery.visible {
+            height: 260px; 
+            opacity: 1;
+            margin: 20px 0;
+        }
+
+        /* Estilo para el contenedor del video (borde y sombra) */
+        .video-frame {
+            width: 100%;
+            height: 100%;
+            border-radius: 15px;
+            border: 2px solid var(--gold);
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            position: relative;
+        }
+
+        .food-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Asegura que el video llene el espacio sin deformarse */
+            display: block;
+        }
+        /* --------------------------------------------- */
+
+        .btn-celebrate {
+            margin-top: 1rem;
+            padding: 15px 40px;
+            font-size: 1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: #1a1a1a;
+            background: linear-gradient(90deg, var(--gold), #fff);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-celebrate:hover { transform: scale(1.05); background: white; }
+
+        #snow-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+    </style>
+</head>
+<body>
+
+    <canvas id="snow-canvas"></canvas>
+
+    <svg style="display: none;">
+        <defs>
+            <filter id="liquid-filter">
+                <feTurbulence id="turbulence" type="fractalNoise" baseFrequency="0.01" numOctaves="3" result="noise" seed="0"/>
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G" />
+            </filter>
+        </defs>
+    </svg>
+
+    <main>
+        <h2 id="subtitle">Despidamos 2025</h2>
+        
+        <div class="year-display" id="year-container">
+            <span>2</span><span>0</span><span>2</span>
+            <span class="morph-wrapper">
+                <span class="target-digit num-5">5</span>
+                <span class="target-digit num-6">6</span>
+            </span>
+        </div>
+
+        <!-- GALERÍA MODIFICADA CON VIDEO -->
+        <div class="joy-gallery" id="joy-gallery">
+            <div class="video-frame">
+                <!-- muted es necesario para que el video pueda reproducirse automáticamente en la mayoría de navegadores -->
+                <video id="celebration-video" class="food-video" autoplay muted loop playsinline>
+                    <source src="video/video.mp4" type="video/mp4">
+                    Tu navegador no soporta videos HTML5.
+                </video>
+            </div>
+        </div>
+        
+        <button class="btn-celebrate" id="btn-action" onclick="transformYear()">¡Na Zdorovie!</button>
+    </main>
+
+    <script>
+        const languages = [
+            { sub: "Despidamos 2025", btn: "¡Na Zdorovie!", final: "¡Feliz Año Nuevo!" },
+            { sub: "Farewell 2025", btn: "Celebrate!", final: "Happy New Year!" },
+            { sub: "Прощай, 2025", btn: "На здоровье!", final: "С Новым Годом!" }
+        ];
+
+        let currentLang = 0;
+        let isTransformed = false;
+        let langInterval = setInterval(rotateLanguages, 3000);
+
+        function rotateLanguages() {
+            const sub = document.getElementById('subtitle');
+            const btn = document.getElementById('btn-action');
+            sub.style.opacity = 0;
+            btn.style.opacity = 0;
+            
+            setTimeout(() => {
+                sub.textContent = isTransformed ? languages[currentLang].final : languages[currentLang].sub;
+                btn.textContent = isTransformed ? languages[currentLang].final : languages[currentLang].btn;
+                sub.style.opacity = 1;
+                btn.style.opacity = 1;
+            }, 500);
+            
+            currentLang = (currentLang + 1) % languages.length;
+        }
+
+        function transformYear() {
+            if (isTransformed) return;
+            isTransformed = true;
+            clearInterval(langInterval);
+
+            const turbulence = document.getElementById('turbulence');
+            const displacementMap = turbulence.nextElementSibling;
+            
+            let start = performance.now();
+            function animate(time) {
+                let progress = (time - start) / 1000;
+                if (progress < 1) {
+                    displacementMap.setAttribute('scale', progress * 60);
+                    requestAnimationFrame(animate);
+                } else {
+                    document.getElementById('year-container').classList.add('morphed');
+                    document.getElementById('joy-gallery').classList.add('visible');
+                    
+                    // --- CÓDIGO AGREGADO: Forzar reproducción del video ---
+                    const video = document.getElementById('celebration-video');
+                    if(video) {
+                        video.currentTime = 0; // Reiniciar video por si acaso
+                        video.play().catch(e => console.log("Autoplay bloqueado por el navegador:", e));
+                    }
+                    // ----------------------------------------------------
+
+                    let start2 = performance.now();
+                    function focus(time2) {
+                        let progress2 = (time2 - start2) / 1000;
+                        if (progress2 < 1) {
+                            displacementMap.setAttribute('scale', 60 * (1 - progress2));
+                            requestAnimationFrame(focus);
+                        } else {
+                            langInterval = setInterval(rotateLanguages, 3000);
+                            rotateLanguages();
+                        }
+                    }
+                    requestAnimationFrame(focus);
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+
+        // --- Nieve de fondo ---
+        const canvas = document.getElementById('snow-canvas');
+        const ctx = canvas.getContext('2d');
+        let flakes = [];
+
+        function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        window.addEventListener('resize', resize);
+        resize();
+
+        for(let i=0; i<80; i++) {
+            flakes.push({
+                x: Math.random()*canvas.width, y: Math.random()*canvas.height,
+                r: Math.random()*3+1, d: Math.random()*1
+            });
+        }
+
+        function drawSnow() {
+            ctx.clearRect(0,0,canvas.width,canvas.height);
+            ctx.fillStyle = "white";
+            ctx.beginPath();
+            flakes.forEach(f => {
+                ctx.moveTo(f.x, f.y);
+                ctx.arc(f.x, f.y, f.r, 0, Math.PI*2);
+                f.y += Math.cos(f.d) + 1 + f.r/2;
+                f.x += Math.sin(f.d) * 2;
+                if(f.y > canvas.height) { f.y = -10; f.x = Math.random()*canvas.width; }
+            });
+            ctx.fill();
+            requestAnimationFrame(drawSnow);
+        }
+        drawSnow();
+    </script>
+</body>
+</html>
